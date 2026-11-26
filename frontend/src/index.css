@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-slate-200;
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(56, 232, 255, 0.16), transparent 45%),
+      radial-gradient(circle at 92% 8%, rgba(124, 92, 255, 0.14), transparent 42%),
+      radial-gradient(circle at 50% 120%, rgba(52, 245, 161, 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-neon-400/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #05080d;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1b2634;
+    border-radius: 999px;
+    border: 2px solid #05080d;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.6);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/[0.07] bg-white/[0.025] backdrop-blur-xl shadow-card;
+  }
+
+  .panel-hover {
+    @apply transition duration-300 hover:border-neon-400/30 hover:shadow-glow;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-slate-500;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900/80 px-3 py-2.5 font-mono text-sm text-slate-100 outline-none transition
+      placeholder:text-slate-600 focus:border-neon-400/60 focus:ring-2 focus:ring-neon-400/15;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-neon-400 text-ink-950 shadow-[0_10px_35px_-12px_rgba(56,232,255,0.8)]
+      hover:bg-neon-300 active:scale-[0.99];
+  }
+
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white;
+  }
+
+  .btn-danger {
+    @apply btn border border-loss/30 bg-loss/10 text-loss hover:bg-loss/20;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-slate-400;
+  }
+
+  .table-head {
+    @apply text-left text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500;
+  }
+
+  .grid-bg {
+    background-image: var(--tw-gradient-grid, none);
+    background-size: 40px 40px;
+  }
+}
+
+.recharts-cartesian-axis-tick text {
+  fill: #64748b;
+  font-size: 11px;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(7, 11, 18, 0.95) !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 12px !important;
+}
+
+.recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.05);
+}
