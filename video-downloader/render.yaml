@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: snag-api
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: MAX_FILESIZE_MB
+        value: "512"
+      - key: MAX_CONCURRENT_JOBS
+        value: "2"
+      - key: MAX_QUEUED_JOBS
+        value: "25"
+      - key: FILE_TTL_MINUTES
+        value: "60"
+    disk:
+      name: snag-data
+      mountPath: /data
+      sizeGB: 5
